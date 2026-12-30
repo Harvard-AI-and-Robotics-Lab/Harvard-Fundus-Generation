@@ -66,6 +66,8 @@ Intervals in `boot_r10.json` are 95% percentile intervals from 1,000 resamples o
 
 ## Example synthetic photographs
 
+![Example synthetic photographs](examples/overview.jpg)
+
 `examples/` contains 50 synthetic photographs (256 x 256 px) with the prompt and the 22 finding statuses given to the generator (`examples.csv`). The prompts use the fixed vocabulary of the 22 findings. The set is built by `release/build_examples.py`.
 
 ## Environment
