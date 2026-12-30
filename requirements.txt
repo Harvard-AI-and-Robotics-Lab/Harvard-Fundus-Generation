@@ -1,0 +1,22 @@
+# Generator training, sampling and realism metrics (Python 3.11; install torch for your CUDA first)
+torch==2.6.0
+torchvision==0.21.0
+diffusers==0.42.1
+transformers==5.22.1
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf==7.36.2
+timm==1.0.30
+clean-fid==0.1.35
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.0
+pyarrow==26.0.0
+pillow==13.0.0
+
+# Figures, bootstrap intervals and linear probing
+matplotlib==3.11.2
+joblib==1.6.0
+scikit-learn==1.9.1
