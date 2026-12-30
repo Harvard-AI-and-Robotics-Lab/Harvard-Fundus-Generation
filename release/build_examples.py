@@ -1,5 +1,5 @@
 """build_examples.py : a small example set of synthetic photographs with their prompts (examples/ in this repository).
-The full set of 300,000 synthetic photographs is not released. The examples are chosen so that the prompt cannot point to a patient:
+The examples are chosen so that the prompt cannot point to a patient:
   1. every finding term in the prompt belongs to the fixed vocabulary of the 22 findings (no free text from a note), or the prompt says
      "no listed abnormal findings"
   2. no age of 90 or above

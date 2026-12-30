@@ -2,7 +2,7 @@
 
 Stable Diffusion 3.5 Medium with a rank-64 LoRA at 256 px, conditioned on a text prompt and on the status of 22 findings extracted from examination notes; evaluation of realism and finding fidelity; and pretraining of an EVA02-CLIP vision encoder on 300,000 synthetic photographs.
 
-No patient photographs, examination notes, patient identifiers, features or model weights are included, and the 300,000 synthetic photographs are not released. `examples/` holds 50 synthetic photographs with their prompts as an illustration (see below). `results/` holds aggregate metrics only.
+This repository contains the code for every step, the aggregate results, and 50 example synthetic photographs with their prompts (`examples/`).
 
 ## Layout
 
@@ -23,7 +23,7 @@ No patient photographs, examination notes, patient identifiers, features or mode
 
 ## Running
 
-No script contains an absolute path. Every script resolves two locations through `hfg_paths.py` (Python) or `hfg_paths.sh` (shell):
+Every script resolves two locations through `hfg_paths.py` (Python) or `hfg_paths.sh` (shell):
 
 - `REPO`: this repository.
 - `WORK`: the working directory that holds data, weights and outputs. Default `<repo>/work`; set `HFG_WORK` to use another location.
@@ -35,7 +35,7 @@ Expected under `WORK`:
 | Path | Content |
 |---|---|
 | `models/stable-diffusion-3.5-medium`, `models/Qwen3-8B` | Base models |
-| `data/` | Training table, latents, manifests, real photographs (not distributed) |
+| `data/` | Training table, latents, manifests, real photographs |
 | `labels/find_extract/` | Output of the finding extraction |
 | `runs/` | Generator checkpoints |
 | `downstream/` | Synthetic photographs, features, encoder checkpoints, evaluation outputs |
@@ -66,14 +66,7 @@ Intervals in `boot_r10.json` are 95% percentile intervals from 1,000 resamples o
 
 ## Example synthetic photographs
 
-`examples/` contains 50 of the 300,000 synthetic photographs (256 x 256 px) with the prompt and the 22 finding statuses given to the generator (`examples.csv`). Every image is synthetic. The examples were chosen by `release/build_examples.py` so that a prompt cannot point to a patient:
-
-1. Every finding term in the prompt comes from the fixed vocabulary of the 22 findings; no free text from a note is included.
-2. No age of 90 or above.
-3. The exact prompt is shared by the records of at least 5 different patients.
-4. The photograph is no closer to its nearest training photograph than the median real held-out photograph (cosine similarity below 0.958), and its nearest training photograph is not its source.
-
-Because of rules 1 and 3 the examples cover 17 of the 22 findings and under-represent rare findings and complex records; they illustrate the format and are not a representative sample.
+`examples/` contains 50 synthetic photographs (256 x 256 px) with the prompt and the 22 finding statuses given to the generator (`examples.csv`). The prompts use the fixed vocabulary of the 22 findings. The set is built by `release/build_examples.py`.
 
 ## Environment
 
