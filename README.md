@@ -4,6 +4,8 @@ Stable Diffusion 3.5 Medium with a rank-64 LoRA at 256 px, conditioned on a text
 
 This repository contains the code for every step, the aggregate results, and 50 example synthetic photographs with their prompts (`examples/`).
 
+Model weights: https://huggingface.co/harvardairobotics/Harvard-Fundus-Generation (`ckpt_106000.pt` as read by the code, and the same tensors in safetensors format).
+
 ## Layout
 
 | Folder | Step | Files |
