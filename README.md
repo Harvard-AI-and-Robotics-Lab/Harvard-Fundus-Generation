@@ -1,4 +1,4 @@
-# Harvard Fundus Generation (HFG)
+# Harvard Fundus Generation
 
 Stable Diffusion 3.5 Medium with a rank-64 LoRA at 256 px, conditioned on a text prompt and on the status of 22 findings extracted from examination notes; evaluation of realism and finding fidelity; and pretraining of an EVA02-CLIP vision encoder on 300,000 synthetic photographs.
 
@@ -13,7 +13,7 @@ Model weights: https://huggingface.co/harvardairobotics/Harvard-Fundus-Generatio
 | `extraction/` | Status of the 22 findings from examination notes with a local language model (two passes, per note field) | `extract_final.py` (instructions and worked examples), `run_full.sh`, `image_labels.py` (note status to photograph), `summ_all.py` |
 | `generator/` | Training table, prompts and latents; LoRA training; paired sampling | `prep_full.py`, `train_full.py`, `run_r64.sh` (the run used), `sample_full.py`, `common.py` |
 | `synthesis/` | The 300,000 synthetic photographs | `build_list.py`, `gen_syn.py`, `shard.sh`, `shard_gpu.sh` |
-| `realism/` | One image per held-out test record from HFG, the original SD 3.5 and RetinaLogos; samples from SynFundus-1M and Medfusion; FID, KID, precision and recall, overall and by camera type | `build_test.py`, `gen_test.py`, `resd_gen.py`, `run_retinalogos.sh`, `synfundus_sample.py`, `medfusion/`, `score_ext.py`, `score_split.py` |
+| `realism/` | One image per held-out test record from our model, the original SD 3.5 and RetinaLogos; samples from SynFundus-1M and Medfusion; FID, KID, precision and recall, overall and by camera type | `build_test.py`, `gen_test.py`, `resd_gen.py`, `run_retinalogos.sh`, `synfundus_sample.py`, `medfusion/`, `score_ext.py`, `score_split.py` |
 | `fidelity/` | Finding classifier (22 logistic heads on frozen features of the Real 60K encoder) on real test photographs and on the synthetic photographs | `build2.py`, `feats2.py`, `score2.py`, `classify.py` |
 | `encoder/` | Training tables and launchers for the EVA02-CLIP pretraining arms, linear probing on RFMiD and OUWFD, bootstrap intervals | `build_csv.py`, `build_csv1.py`, `after_gen1.sh`, `after_syn2.sh`, `after_r10.sh`, `launch_ckpt.sh`, `snap_now.sh`, `run_eval.py`, `probe.py`, `boot_r10.py` |
 | `figures/` | Scripts for Figures 1 to 4 | `make_v9_fig1.py`, `make_fig2_v3.py` with `pub_sheets.py`, `make_v6_fig3.py`, `make_v4_fig4.py` |
@@ -51,7 +51,7 @@ The contrastive training code (`harvard_eye_fm`) and the linear probe for nine o
 
 | Result | Value | File |
 |---|---|---|
-| FID, HFG vs. original SD 3.5 (9,318 test records) | 25.6 vs. 102.3 | `results/realism_split.json` (`hfg_test|all`, `sd35|all`) |
+| FID, our model vs. original SD 3.5 (9,318 test records) | 25.6 vs. 102.3 | `results/realism_split.json` (`hfg_test|all`, `sd35|all`) |
 | FID by camera type and for RetinaLogos, SynFundus-1M, Medfusion | | `results/realism_split.json` |
 | Mean AUROC of the finding classifier, synthetic vs. real | 0.696 vs. 0.807 | `results/finding_fidelity.json` (`syn_macro`, `real_test_macro`; per finding under `findings`) |
 | Memorization: cosine similarity to the nearest training photograph, synthetic vs. held-out real (median) | 0.946 vs. 0.958 | `results/memorization.json` |
