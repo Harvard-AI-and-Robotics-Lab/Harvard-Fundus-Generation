@@ -1,10 +1,19 @@
 # Harvard Fundus Generation
 
-Stable Diffusion 3.5 Medium with a rank-64 LoRA at 256 px, conditioned on a text prompt and on the status of 22 findings extracted from examination notes; evaluation of realism and finding fidelity; and pretraining of an EVA02-CLIP vision encoder on 300,000 synthetic photographs.
+Stable Diffusion 3.5 Medium with a LoRA, conditioned on a text prompt and on the status of 22 findings extracted from examination notes, released in two versions: 256 x 256 px and 512 x 512 px; evaluation of realism and finding fidelity (256 px version); and pretraining of an EVA02-CLIP vision encoder on 300,000 synthetic photographs.
 
 This repository contains the code for every step, the aggregate results, and 50 example synthetic photographs with their prompts (`examples/`).
 
-Model weights: https://huggingface.co/harvardairobotics/Harvard-Fundus-Generation (`ckpt_106000.pt` as read by the code, and the same tensors in safetensors format).
+## Model weights
+
+The weights are at https://huggingface.co/harvardairobotics/Harvard-Fundus-Generation in two versions. Each folder holds the checkpoint as read by the code and the same tensors in safetensors format.
+
+| Version | Folder | Checkpoint | LoRA rank | Steps | Trained with | Generate with |
+|---|---|---|---|---|---|---|
+| 256 x 256 px (evaluated in the paper) | `256px/` | `ckpt_106000.pt` | 64 | 106,000 | `generator/run_r64.sh` | `synthesis/gen_syn.py --run both_r64_256 --step 106000` |
+| 512 x 512 px | `512px/` | `ckpt_34000.pt` | 32 | 34,000 | `generator/train_full.py` with its defaults, after `prep_full.py latents` | `synthesis/gen_syn.py --run both_r32 --step 34000 --rank 32 --res 512` |
+
+Place each checkpoint under `WORK/runs/fc_full/<run>/`, that is `both_r64_256/` or `both_r32/`. All results in this repository are for the 256 px version.
 
 ## Layout
 
@@ -70,7 +79,7 @@ Intervals in `boot_r10.json` are 95% percentile intervals from 1,000 resamples o
 
 ![Example synthetic photographs](examples/overview.jpg)
 
-`examples/` contains 50 synthetic photographs (256 x 256 px) with the prompt and the 22 finding statuses given to the generator (`examples.csv`). The prompts use the fixed vocabulary of the 22 findings. The set is built by `release/build_examples.py`.
+`examples/` contains 50 synthetic photographs from the 256 x 256 px version with the prompt and the 22 finding statuses given to the generator (`examples.csv`). The prompts use the fixed vocabulary of the 22 findings. The set is built by `release/build_examples.py`.
 
 ## Environment
 
